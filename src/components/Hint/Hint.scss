@@ -1,0 +1,39 @@
+.hint {
+  max-width: 250px;
+  width: 40vw;
+  display: block;
+  margin: auto;
+  pointer-events: none;
+}
+.hand {
+  animation: scale-hint 600ms ease-in-out infinite alternate;
+}
+.circle {
+  &--inside {
+    animation: opacity-hint 800ms ease-in-out 100ms infinite;
+  }
+  &--outside {
+    animation: opacity-hint 800ms ease-in-out infinite;
+  }
+}
+
+@keyframes scale-hint {
+  from {
+    scale: 0.98;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes opacity-hint {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

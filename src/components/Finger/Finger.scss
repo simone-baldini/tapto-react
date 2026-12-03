@@ -1,0 +1,95 @@
+.finger {
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: block;
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  background-color: var(--color);
+  translate: -50% -50%;
+  animation:
+    ripple-finger 600ms,
+    scale-finger 800ms ease-in-out infinite alternate;
+
+  &::before {
+    content: " ";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    display: block;
+    border: 8px solid var(--color);
+    animation: rotate-finger 800ms ease-in-out infinite alternate;
+    opacity: 0.65;
+  }
+
+  &__countdown {
+    position: absolute;
+    inset: -28px;
+    rotate: -90deg;
+    overflow: visible;
+
+    circle {
+      fill: none;
+      stroke: var(--color);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: countdown-finger var(--duration) linear forwards;
+    }
+  }
+
+  &.active {
+    z-index: 1;
+    &::after {
+      content: " ";
+      position: absolute;
+      inset: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: calc(var(--max-size) * 3.5) solid var(--color);
+      animation: backdrop-finger 400ms ease-in-out;
+      width: 128px;
+      height: 128px;
+    }
+  }
+}
+
+@keyframes backdrop-finger {
+  from {
+    width: calc(var(--max-size) * 3.5);
+    height: calc(var(--max-size) * 3.5);
+  }
+  to {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+@keyframes rotate-finger {
+  from {
+    border-width: 8px;
+  }
+  to {
+    border-width: 4px;
+  }
+}
+
+@keyframes scale-finger {
+  from {
+    scale: 0.9;
+  }
+}
+
+@keyframes countdown-finger {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ripple-finger {
+  from {
+    transform: scale(0);
+  }
+}
